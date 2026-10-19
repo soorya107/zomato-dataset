@@ -1,0 +1,69 @@
+# Zomato Bangalore Restaurants: Exploratory Data Analysis
+
+An exploratory analysis of restaurant listings in Bangalore using Python. The project cleans a real-world dataset and examines cuisine mentions, restaurant locations, customer ratings, online ordering, table booking, cost estimates, and votes.
+
+## Business questions
+
+- Which cuisines are most frequently listed?
+- Which Bangalore locations have the most restaurant listings?
+- How do ratings differ for restaurants that offer online ordering or table booking?
+- How are listed cost and vote count associated with ratings?
+
+## Dataset
+
+- **Source:** [Zomato Bangalore Restaurants on Kaggle](https://www.kaggle.com/datasets/himanshupoddar/zomato-bangalore-restaurants)
+- **Raw size:** 51,717 rows and 17 columns
+- **Analysis size:** 51,077 rows after cleaning
+- **Unit of analysis:** Restaurant listings. This dataset does not contain order volume or sales revenue.
+
+Download the CSV from Kaggle and place it beside the notebook with the filename `zomato.csv`. The data file is not included in this repository.
+
+## Data preparation
+
+- Removed `url`, `address`, `phone`, and `menu_item`, which were not used in the analysis.
+- Removed 72 duplicate records across the retained analysis columns.
+- Converted ratings such as `4.1/5` to numeric values. `NEW`, `-`, and missing ratings were left missing.
+- Removed commas from the approximate cost field and converted it to numeric.
+- Converted online-order and table-booking fields from Yes/No to boolean values.
+- Removed rows missing location, restaurant type, cuisine, or approximate cost.
+- Kept missing ratings and liked-dish values as missing rather than imputing them.
+
+## Findings
+
+### Cuisine mentions
+
+Among the 51,077 retained listings, **North Indian** was the most frequently listed individual cuisine (20,810 listings), followed by **Chinese** (15,344) and **South Indian** (8,562). A listing can include multiple cuisines, so these counts overlap and should not be summed as market shares.
+
+### Restaurant locations
+
+The locations with the most listings were **BTM (5,056)**, **HSR (2,495)**, and **Koramangala 5th Block (2,480)**.
+
+### Ratings and service options
+
+The median rating was **3.8** for listings offering online ordering (27,068 rated listings) and **3.7** for those that did not (14,153).
+
+The median was **4.2** for listings offering table booking (6,295 rated listings), compared with **3.7** for those that did not (34,926). These are unadjusted differences in this dataset; they do not show that either service option causes higher ratings.
+
+Across listings with ratings, the mean and median were both approximately **3.70** (41,221 rated listings).
+
+### Cost and votes
+
+Approximate cost for two and rating had a positive Pearson correlation of **0.385**. Votes and rating had a positive Pearson correlation of **0.435**. These are associations, not evidence that higher prices or more votes cause higher ratings.
+
+## Limitations
+
+- The dataset describes platform listings, not completed orders, sales, or customer demand.
+- Ratings are missing for many listings; rating comparisons use only listings with a numeric rating.
+- Cuisine counts are multi-label: one restaurant can contribute to several cuisine counts.
+- The comparisons do not control for location, restaurant type, price, or other factors.
+- The dataset is a snapshot and may not represent current Bangalore restaurant supply or customer preferences.
+
+## Tools
+
+Python, pandas, NumPy, Matplotlib, Seaborn, and Jupyter Notebook.
+
+## Run the notebook
+
+1. Download `zomato.csv` from the Kaggle source linked above and place it next to the notebook.
+2. Install the required packages: `pandas`, `numpy`, `matplotlib`, `seaborn`, and `jupyter`.
+3. Open the notebook in Jupyter and run the cells from top to bottom.
